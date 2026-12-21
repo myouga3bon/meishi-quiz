@@ -875,6 +875,37 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
 .read-line .rw.long{font-size:15px;}
 .read-line .rm{font-size:15px;font-weight:800;color:var(--ink);}
 .read-card .btn{width:100%;margin-top:10px!important;font-size:18px!important;}
+.kentei-card{padding:14px 16px;}
+.k-title{margin:0 0 6px;font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:18px;color:var(--accent-strong);}
+.k-now{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--ink);}
+.k-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.kb-chip{flex:1 1 0;min-width:44px;text-align:center;font-weight:900;font-size:13px;padding:6px 2px;border-radius:12px;border:2px solid #9CCBF0;background:#DDF0FF;color:#5b86a8;}
+.kb-chip.half{border-style:dashed;border-color:var(--c);color:var(--ink);background:#fff;}
+.kb-chip.ok{background:var(--c);border-color:var(--c);color:#fff;}
+.k-modal{position:fixed;inset:0;z-index:9700;background:rgba(60,30,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;}
+.k-modal[hidden]{display:none!important;}
+.k-box{width:100%;max-width:400px;max-height:88vh;overflow:auto;background:#fff;border:4px solid var(--accent-strong);border-radius:26px;box-shadow:0 8px 0 var(--accent-strong);padding:18px 14px 16px;}
+.k-box h3{margin:0 0 10px;text-align:center;font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:20px;color:var(--accent-strong);}
+.krow{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:16px;background:var(--accent-soft);margin-bottom:8px;flex-wrap:wrap;}
+.krow .kb-chip{flex:0 0 auto;min-width:56px;}
+.krow .kn{font-weight:800;font-size:14px;flex:1 1 90px;}
+.krow .ks{font-size:12px;font-weight:800;color:#5b86a8;}
+.krow .ks.ok{color:#2e9d4a;}
+.krow .ks.p1{color:#E05A00;}
+.krow .kbtn{flex:1 1 100%;font:inherit;font-weight:900;font-size:15px;padding:9px;border-radius:14px;border:3px solid var(--accent-strong);background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 3px 0 var(--accent-strong);}
+.krow.lock{opacity:.6;}
+.k-result{margin:0 0 12px;padding:12px;border-radius:18px;text-align:center;background:#fff;border:3px solid var(--accent);}
+.k-result .kr1{font-size:14px;font-weight:800;color:var(--accent-strong);}
+.k-result .kr2{font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:30px;margin:4px 0;}
+.k-result .kr2.pass{color:#2e9d4a;}
+.k-result .kr2.fail{color:#d9480f;}
+.k-result .kr3{font-size:13px;font-weight:800;color:var(--ink);}
+.rpt-modal{position:fixed;inset:0;z-index:9750;background:rgba(60,30,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto;}
+.rpt-modal[hidden]{display:none!important;}
+.rpt-box{width:100%;max-width:420px;background:#fff;border:4px solid var(--accent-strong);border-radius:22px;padding:12px;}
+.rpt-box img{width:100%;display:block;border-radius:12px;border:2px solid var(--accent-soft);}
+.rpt-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.rpt-btns .btn{width:100%;margin:0!important;}
 </style>
 
 <div class="shell">
@@ -963,6 +994,12 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
 
       <button type="button" class="btn btn-primary" id="startBtn">スタート！</button>
     </div>
+    <div class="card kentei-card" id="kenteiCard">
+      <p class="k-title">🏅 わかわか検定</p>
+      <p class="k-now" id="kNow"></p>
+      <div class="k-badges" id="kBadges"></div>
+      <button type="button" class="btn btn-primary" id="kOpenBtn">🏅 検定を受ける</button>
+    </div>
     <div class="card gauge-card">
       <p class="gauge-card-title">60語ごとの仕上がり度</p>
       <div class="gauge-legend">
@@ -1013,6 +1050,7 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
         <div class="result-detail" id="resultDetail"></div>
       </div>
 
+      <div class="k-result" id="kenteiResult" hidden></div>
       <p class="weak-graduate-note" id="weakGraduateNote" hidden></p>
 
       <div id="mistakeArea"></div>
@@ -1085,6 +1123,8 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
   </section>
 </div>
 
+<div class="k-modal" id="kMenu" hidden><div class="k-box"><h3>わかわか検定</h3><div id="kList"></div><button type="button" class="btn btn-secondary" id="kClose" style="width:100%;margin:6px 0 0!important;">とじる</button></div></div>
+<div class="rpt-modal" id="rpt" hidden><div class="rpt-box"><img id="rptImg" alt="報告用の画像"><div class="rpt-btns"><button type="button" class="btn btn-primary" id="rptShare">📲 LINEなどで送る</button><button type="button" class="btn btn-secondary" id="rptSave">💾 画像を保存</button><button type="button" class="btn btn-secondary" id="rptOpen" hidden>外部ブラウザで開く</button><button type="button" class="btn btn-secondary" id="rptClose">とじる</button></div></div></div>
 <div class="read-modal" id="readModal" hidden>
   <div class="read-card">
     <p class="read-title">まちがえたら<br>３回音読！</p>
@@ -1376,6 +1416,7 @@ function startWeakTraining(){
   weakSessionWordNos = Array.from(new Set(quizQueue.map(w=>w.no)));
   weakSessionCorrectOnce = new Set();
   isWeakMode = true;
+  kentei = null;
   currentIndex = 0;
   correctCount = 0;
   wrongCount = 0;
@@ -1628,6 +1669,7 @@ function showScreen(name){
   $('screen-result').hidden = name!=='result';
   $('screen-report').hidden = name!=='report';
   $('screen-weak').hidden = name!=='weak';
+  if(name==='setup' && typeof renderKenteiCard==='function') renderKenteiCard();
   window.scrollTo(0,0);
 }
 
@@ -1653,6 +1695,24 @@ function saveHistoryRecord(rec){
     arr.push(rec);
     localStorage.setItem('meishiQuizHistory', JSON.stringify(arr.slice(-200)));
   }catch(e){}
+  try{
+    const D = loadDays();
+    const o = D[rec.dateStr] || (D[rec.dateStr] = {n:0,k:0});
+    o.n++; if(rec.kentei) o.k++;
+    const ks = Object.keys(D).sort();
+    while(ks.length>70) delete D[ks.shift()];
+    localStorage.setItem('meishiDays', JSON.stringify(D));
+  }catch(e){}
+}
+function loadDays(){
+  let D = {};
+  try{ D = JSON.parse(localStorage.getItem('meishiDays')||'{}') || {}; }catch(e){ D = {}; }
+  loadHistory().forEach(r=>{
+    const o = D[r.dateStr] || (D[r.dateStr] = {n:0,k:0});
+    if(!o.n) o.n = 1;
+    if(r.kentei && !o.k) o.k = 1;
+  });
+  return D;
 }
 function renderReport(){
   const today = dateStrOf(new Date());
@@ -2018,6 +2078,7 @@ function buildOptions(word){
 
 function startQuiz(){
   isWeakMode = false;
+  kentei = null;
   getAudioCtx(); // warm up audio on a user gesture so later auto sounds can play
   const {pool, range} = getSelectedPool();
   const reqCount = parseInt(document.querySelector('input[name="count"]:checked').value, 10);
@@ -2132,7 +2193,7 @@ function showCorrectAnswerCallout(){
 }
 
 function finalizeAnswer(word, isCorrect, timedOut){
-  recordClearProgress(word, answerMode, isCorrect);
+  if(!kentei) recordClearProgress(word, answerMode, isCorrect);
   if(isCorrect){
     correctCount++;
     if(isWeakMode) weakSessionCorrectOnce.add(word.no);
@@ -2154,14 +2215,15 @@ function finalizeAnswer(word, isCorrect, timedOut){
   playWrongSound();
   if(!mistakes[word.no]) mistakes[word.no] = {word, count:0};
   mistakes[word.no].count++;
-  if(!scheduledRepeat.has(word.no)){
+  if(!kentei && !scheduledRepeat.has(word.no)){
     scheduledRepeat.add(word.no);
     injectRepeats(word);
   }
   updateStatsDisplay();
   showCorrectAnswerCallout();
 
-  showReadModal(word);
+  if(kentei){ setTimeout(nextQuestion, 1200); }
+  else showReadModal(word);
 }
 
 
@@ -2250,8 +2312,9 @@ function renderResult(graduated){
   $('resultDetail').innerHTML =
     `範囲: <strong>${selectedRangeInfo ? selectedRangeInfo.label : ''}</strong><br>` +
     `解答モード: <strong>${modeLabel(answerMode)}</strong><br>` +
-    `正解 <strong>${correctCount}</strong> ／ 出題 <strong>${totalAsked}</strong>（のべ・復習分を含む）`;
+    `正解 <strong>${correctCount}</strong> ／ 出題 <strong>${totalAsked}</strong>${kentei ? '' : '（のべ・復習分を含む）'}`;
 
+  if(!kentei){ $('kenteiResult').hidden = true; $('retryBtn').textContent = '🔁 もう一度'; }
   const noteEl = $('weakGraduateNote');
   if(noteEl){
     if(isWeakMode && graduated.length){
@@ -2267,12 +2330,14 @@ function renderResult(graduated){
 
   const mistakeList = Object.values(mistakes).sort((a,b)=>a.word.no-b.word.no);
 
+  const kRes = kentei ? applyKenteiResult(score) : null;
   const now = new Date();
   saveHistoryRecord({
     id: now.getTime(),
     dateStr: dateStrOf(now),
     timeStr: timeStrOf(now),
-    rangeLabel: selectedRangeInfo ? selectedRangeInfo.label : '',
+    kentei: !!kRes,
+    rangeLabel: kRes ? kRes.label : (selectedRangeInfo ? selectedRangeInfo.label : ''),
     timedMode: timedMode,
     answerMode: answerMode,
     correct: correctCount,
@@ -2327,6 +2392,191 @@ function renderResult(graduated){
   area.appendChild(wrap);
 }
 
+
+/* ================= わかわか検定 ================= */
+const K_KEY = 'meishiKentei';
+const RANK_NAME = ['','5級','4級','3級','2級','準1級','1級'];
+const RANK_COLOR = ['','#38A8F0','#3FB868','#F2B600','#FF8A00','#EE5C93','#7C4DFF'];
+let kentei = null;
+let kNextStage = 1;
+function loadK(){ let o = null; try{ o = JSON.parse(localStorage.getItem(K_KEY)||'null'); }catch(e){} o = o||{}; o.st = o.st||{}; return o; }
+function kInfo(st){ let cert=0; for(let l=1;l<=6;l++) if(st[l]>=2) cert=l; let pend=0; for(let l=cert+1;l<=6;l++) if(st[l]===1) pend=l; return {cert,pend}; }
+function kRange(lv){ return [(lv-1)*100+1, lv*100]; }
+function renderKenteiCard(){
+  const K = loadK(), I = kInfo(K.st);
+  $('kNow').innerHTML = I.cert ? `あなたは 今 <b>わかわか${RANK_NAME[I.cert]} 合格</b>`
+    : I.pend ? `あなたは 今 <b>わかわか${RANK_NAME[I.pend]} 1次合格</b>`
+    : `あなたは 今 <b>わかわか5級の手前</b>`;
+  let h = '';
+  for(let l=1;l<=6;l++){
+    const v = K.st[l]||0;
+    h += `<span class="kb-chip ${v>=2?'ok':v===1?'half':''}" style="--c:${RANK_COLOR[l]}">${RANK_NAME[l]}</span>`;
+  }
+  $('kBadges').innerHTML = h;
+}
+function openKMenu(){
+  const K = loadK(); let h = '';
+  for(let lv=1;lv<=6;lv++){
+    const p = K.st[lv]||0, open = lv===1 || (K.st[lv-1]||0)>=2, r = kRange(lv);
+    let stt = '', btn = '';
+    if(p>=2) stt = '<span class="ks ok">合格 ✓</span>';
+    else if(!open) stt = `<span class="ks">🔒 ${RANK_NAME[lv-1]}に合格すると受けられます</span>`;
+    else if(p===1){ stt = '<span class="ks p1">1次合格</span>'; btn = `<button type="button" class="kbtn" data-lv="${lv}" data-st="2">2次を受ける（9割・5秒）</button>`; }
+    else btn = `<button type="button" class="kbtn" data-lv="${lv}" data-st="1">1次を受ける（8割・10秒）</button>`;
+    h += `<div class="krow ${open?'':'lock'}"><span class="kb-chip ok" style="--c:${RANK_COLOR[lv]}">${RANK_NAME[lv]}</span><span class="kn">${r[0]}〜${r[1]}番</span>${stt}${btn}</div>`;
+  }
+  $('kList').innerHTML = h;
+  $('kMenu').hidden = false;
+}
+function startKentei(lv, stage){
+  $('kMenu').hidden = true;
+  getAudioCtx();
+  const [a,b] = kRange(lv);
+  kentei = {lv, stage};
+  isWeakMode = false;
+  quizQueue = shuffle(WORDS.filter(w=>w.no>=a && w.no<=b)).slice(0,50);
+  currentIndex = 0; correctCount = 0; wrongCount = 0;
+  mistakes = {}; scheduledRepeat = new Set();
+  positionCounts = new Array(NUM_CHOICES).fill(0);
+  selectedRangeInfo = {label:`${RANK_NAME[lv]} ${stage}次検定（${a}〜${b}番）`};
+  requestedCount = quizQueue.length;
+  answerMode = stage===1 ? 'timed10' : 'timed5';
+  timedMode = true;
+  timeLimitMs = TIME_LIMITS[answerMode];
+  showScreen('quiz');
+  renderQuestion();
+}
+function applyKenteiResult(score){
+  const lv = kentei.lv, stage = kentei.stage, need = stage===1 ? 80 : 90, pass = score>=need;
+  const K = loadK(), prev = K.st[lv]||0; let up = 0;
+  if(pass){ if(stage===1 && prev<1){ K.st[lv]=1; up=1; } else if(stage===2 && prev<2){ K.st[lv]=2; up=2; } }
+  try{ localStorage.setItem(K_KEY, JSON.stringify({st:K.st})); }catch(e){}
+  const cur = K.st[lv]||0;
+  kNextStage = cur>=2 ? 0 : (cur===1 ? 2 : 1);
+  const total = correctCount + wrongCount, needN = Math.ceil(total*need/100);
+  const label = `${RANK_NAME[lv]} ${stage}次検定 → ${pass?'合格':'不合格'}`;
+  const el = $('kenteiResult');
+  let msg = `合格ライン ${need}%（${needN}問以上）`;
+  if(pass){
+    if(up===1) msg += `<br>🎉 ${RANK_NAME[lv]}の1次検定に合格！ 次は2次（9割・5秒）に挑戦しよう`;
+    else if(up===2) msg += `<br>🎉 わかわか${RANK_NAME[lv]}に合格！` + (lv<6 ? ` 次は${RANK_NAME[lv+1]}に挑戦できます` : ' 全部の級に合格しました！');
+    else msg += '<br>合格ラインを超えています！';
+  } else msg += `<br>あと${Math.max(1, needN-correctCount)}問で合格でした。もう一度がんばろう！`;
+  el.innerHTML = `<div class="kr1">わかわか${RANK_NAME[lv]} ${stage}次検定</div><div class="kr2 ${pass?'pass':'fail'}">${pass?'合格！':'不合格'}</div><div class="kr3">${msg}</div>`;
+  el.hidden = false;
+  $('retryBtn').textContent = kNextStage===0 ? '🏅 検定メニューへ' : `🔁 ${kNextStage}次を${(kNextStage===stage && !pass)?'もう一度':''}受ける`;
+  return {pass, label};
+}
+
+/* ================= 報告用（カレンダー付きの画像） ================= */
+let rptBlob = null, rptUrl = '';
+function rrect(x, a, b, w, h, r, fill){ x.fillStyle = fill; x.beginPath(); x.roundRect(a,b,w,h,r); x.fill(); }
+async function makeReport(){
+  try{ await document.fonts.load('800 40px "M PLUS Rounded 1c"'); }catch(e){}
+  const todayStr = dateStrOf(new Date());
+  const todays = loadHistory().filter(r=>r.dateStr===todayStr).sort((a,b)=>a.id-b.id);
+  const shown = todays.slice(-10), hidden = todays.length-shown.length;
+  const K = loadK(), I = kInfo(K.st), top = I.cert||I.pend;
+  const days = loadDays();
+  const W=1080, P=60, CH=120, GAP=16;
+  const dt0 = new Date(), cy = dt0.getFullYear(), cm = dt0.getMonth();
+  const cFirst = new Date(cy,cm,1).getDay(), cDays = new Date(cy,cm+1,0).getDate(), cRows = Math.ceil((cFirst+cDays)/7);
+  const H = 330 + (todays.length?200:0) + Math.max(1,shown.length)*(CH+GAP) + (hidden?60:0) + 230 + 300 + cRows*100 + 60;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const F = '800 {S}px "M PLUS Rounded 1c","Hiragino Sans","Yu Gothic",sans-serif';
+  const font = s => F.replace('{S}', s);
+  x.fillStyle = '#FFF3D6'; x.fillRect(0,0,W,H);
+  x.fillStyle = '#FF9500'; x.fillRect(0,0,W,190);
+  x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = font(58); x.fillText('わかわか英単語５級テスト', P, 92);
+  const wd = '日月火水木金土'[dt0.getDay()];
+  x.font = font(36); x.fillText(`${dt0.getFullYear()}年${dt0.getMonth()+1}月${dt0.getDate()}日（${wd}） きょうの勉強`, P, 150);
+  let y = 226;
+  if(!todays.length){
+    x.fillStyle = '#E05A00'; x.font = font(40); x.fillText('きょうはまだテストをしていません', P, y+60); y += 140;
+  } else {
+    const tn = todays.reduce((a,o)=>a+o.total,0), tc = todays.reduce((a,o)=>a+o.correct,0);
+    const avg = Math.round(todays.reduce((a,o)=>a+o.score,0)/todays.length);
+    const tw = (W-P*2-40)/3;
+    [[todays.length,'回実施'],[avg,'平均点'],[tc+'/'+tn,'正解/出題']].forEach(([v,l],i)=>{
+      const tx = P+i*(tw+20); rrect(x,tx,y,tw,160,26,'#fff');
+      x.textAlign = 'center'; x.fillStyle = '#FF8A00'; x.font = font(64); x.fillText(String(v), tx+tw/2, y+82);
+      x.fillStyle = '#7a6a58'; x.font = font(28); x.fillText(l, tx+tw/2, y+130);
+    });
+    y += 190; x.textAlign = 'left';
+    shown.forEach(o=>{
+      rrect(x,P,y,W-P*2,CH,26,'#fff');
+      if(o.kentei){ x.strokeStyle = '#FF9500'; x.lineWidth = 4; x.beginPath(); x.roundRect(P,y,W-P*2,CH,26); x.stroke(); }
+      x.fillStyle = '#7a6a58'; x.font = font(30); x.fillText(o.timeStr, P+26, y+70);
+      x.fillStyle = '#E05A00'; x.font = font(30);
+      let lab = o.rangeLabel||''; const maxw = W-P*2-130-230;
+      while(lab.length>3 && x.measureText(lab).width>maxw) lab = lab.slice(0,-1);
+      x.fillText(lab+(lab!==(o.rangeLabel||'')?'…':''), P+130, y+50);
+      const bx = P+130, bw = 470;
+      rrect(x,bx,y+70,bw,18,9,'#DDF0FF'); rrect(x,bx,y+70,Math.max(14,bw*o.score/100),18,9,o.score>=80?'#FF9500':'#38A8F0');
+      x.fillStyle = '#7a6a58'; x.font = font(24); x.fillText(modeLabel(o.answerMode||(o.timedMode?'timed5':'normal')), bx+bw+20, y+88);
+      x.textAlign = 'right'; x.fillStyle = '#FF8A00'; x.font = font(56); x.fillText(String(o.score), W-P-70, y+62); x.font = font(26); x.fillText('点', W-P-30, y+62);
+      x.fillStyle = '#7a6a58'; x.font = font(24); x.fillText(`${o.correct}/${o.total}問`, W-P-30, y+98); x.textAlign = 'left';
+      y += CH+GAP;
+    });
+    if(hidden){ x.fillStyle = '#7a6a58'; x.font = font(28); x.textAlign = 'center'; x.fillText(`ほか ${hidden}回`, W/2, y+30); x.textAlign = 'left'; y += 60; }
+  }
+  y += 14; rrect(x,P,y,W-P*2,170,28,'#FF9500');
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = font(30); x.fillText('あなたは 今', W/2, y+56);
+  x.font = font(52); x.fillText(top ? `わかわか${RANK_NAME[top]} ${I.cert?'合格':'1次合格'}` : 'わかわか5級の手前', W/2, y+130);
+  y += 190;
+  { const key = n => cy+'-'+pad2(cm+1)+'-'+pad2(n);
+    const info = n => { const o = days[key(n)]; if(!o||!o.n) return null; return {k:!!o.k}; };
+    const td = dt0.getDate(); let streak = 0; for(let n=info(td)?td:td-1; n>=1 && info(n); n--) streak++;
+    const doneN = [...Array(td).keys()].filter(i=>info(i+1)).length;
+    y += 10; const bh = 130+cRows*100+70; rrect(x,P,y,W-P*2,bh,28,'#fff');
+    x.textAlign = 'left'; x.fillStyle = '#E05A00'; x.font = font(38); x.fillText(`${cm+1}月のようす`, P+34, y+66);
+    x.textAlign = 'right'; x.fillStyle = '#7a6a58'; x.font = font(28); x.fillText(streak>=2?`いま ${streak}日れんぞく！`:`${doneN}日 やった`, W-P-34, y+64);
+    const gx = P+30, gw = W-P*2-60, gap = 8, cw = (gw-gap*6)/7, ch = 88; let gy = y+88;
+    x.textAlign = 'center'; x.font = font(24);
+    '日月火水木金土'.split('').forEach((t,i)=>{ x.fillStyle = i===0?'#ef4444':i===6?'#3b82f6':'#7a6a58'; x.fillText(t, gx+i*(cw+gap)+cw/2, gy+24); });
+    gy += 38;
+    for(let n=1;n<=cDays;n++){
+      const idx = cFirst+n-1, col = idx%7, row = Math.floor(idx/7), cx = gx+col*(cw+gap), cyy = gy+row*(ch+12), o = n<=td ? info(n) : null;
+      if(n>td){ x.textAlign = 'center'; x.fillStyle = '#cbd5e1'; x.font = font(26); x.fillText(String(n), cx+cw/2, cyy+ch/2+9); continue; }
+      if(o){ x.beginPath(); x.roundRect(cx,cyy,cw,ch,16); x.fillStyle = o.k?'#FFE2B3':'#DDF0FF'; x.fill(); x.lineWidth = 4; x.strokeStyle = o.k?'#FF9500':'#9CCBF0'; x.stroke(); }
+      else rrect(x,cx,cyy,cw,ch,16,'#f3efe8');
+      x.textAlign = 'left'; x.fillStyle = o?'#5b4636':'#a89c8c'; x.font = font(22); x.fillText(String(n), cx+12, cyy+28);
+      if(o){ x.lineCap = 'round'; x.lineJoin = 'round'; const mx = cx+cw/2, my = cyy+ch/2+10;
+        if(o.k){ x.fillStyle = '#E05A00'; x.beginPath(); for(let i=0;i<10;i++){ const r = i%2?9:20, a = -Math.PI/2+i*Math.PI/5; x.lineTo(mx+r*Math.cos(a), my+r*Math.sin(a)); } x.closePath(); x.fill(); }
+        else { x.strokeStyle = '#5b4636'; x.lineWidth = 6; x.beginPath(); x.moveTo(mx-14,my); x.lineTo(mx-4,my+11); x.lineTo(mx+16,my-12); x.stroke(); } }
+      if(n===td){ x.beginPath(); x.roundRect(cx-2,cyy-2,cw+4,ch+4,18); x.lineWidth = 5; x.strokeStyle = '#E05A00'; x.stroke(); }
+    }
+    const ly = gy+cRows*(ch+12)+22; x.textAlign = 'left'; x.font = font(22); let lx = gx;
+    [['#DDF0FF','#9CCBF0','やった日'],['#FFE2B3','#FF9500','検定を受けた日']].forEach(([f,b2,t])=>{ x.beginPath(); x.roundRect(lx,ly-18,26,26,7); x.fillStyle = f; x.fill(); x.lineWidth = 3; x.strokeStyle = b2; x.stroke(); x.fillStyle = '#5b4636'; x.fillText(t, lx+36, ly+2); lx += 36+x.measureText(t).width+34; });
+    y += bh+20; }
+  const out = document.createElement('canvas'); out.width = W; out.height = y+30;
+  const ox = out.getContext('2d'); ox.fillStyle = '#FFF3D6'; ox.fillRect(0,0,W,out.height); ox.drawImage(c,0,0);
+  return out;
+}
+async function openReportImage(){
+  const c = await makeReport();
+  rptBlob = await new Promise(r=>c.toBlob(r,'image/png'));
+  if(rptUrl) URL.revokeObjectURL(rptUrl);
+  rptUrl = URL.createObjectURL(rptBlob);
+  $('rptImg').src = rptUrl;
+  const inLine = /\bLine\//i.test(navigator.userAgent);
+  $('rptOpen').hidden = !inLine;
+  $('rptShare').hidden = inLine; $('rptSave').hidden = inLine;
+  $('rpt').hidden = false;
+}
+function saveReport(){
+  if(!rptUrl) return;
+  const a = document.createElement('a'); a.href = rptUrl; a.download = 'wakawaka-houkoku-'+dateStrOf(new Date())+'.png';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function shareReport(){
+  if(!rptBlob) return;
+  const f = new File([rptBlob], 'wakawaka-houkoku-'+dateStrOf(new Date())+'.png', {type:'image/png'});
+  try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'きょうの勉強'}); return; } }
+  catch(e){ if(e && e.name==='AbortError') return; }
+  saveReport();
+}
+
 function wireEvents(){
   document.querySelectorAll('input[name="chunk"]').forEach(el=>{
     el.addEventListener('change', ()=>{
@@ -2352,12 +2602,26 @@ function wireEvents(){
   });
   $('startBtn').addEventListener('click', startQuiz);
   $('nextBtn').addEventListener('click', nextQuestion);
-  $('retryBtn').addEventListener('click', ()=>{ if(isWeakMode) startWeakTraining(); else startQuiz(); });
+  $('retryBtn').addEventListener('click', ()=>{
+    if(kentei){
+      if(kNextStage===0){ showScreen('setup'); updateSelectionSummary(); openKMenu(); }
+      else startKentei(kentei.lv, kNextStage);
+      return;
+    }
+    if(isWeakMode) startWeakTraining(); else startQuiz();
+  });
+  $('kOpenBtn').addEventListener('click', openKMenu);
+  $('kClose').addEventListener('click', ()=>{ $('kMenu').hidden = true; });
+  $('kList').addEventListener('click', e=>{ const b=e.target.closest('.kbtn'); if(b) startKentei(+b.dataset.lv, +b.dataset.st); });
+  $('rptClose').addEventListener('click', ()=>{ $('rpt').hidden = true; });
+  $('rptShare').addEventListener('click', shareReport);
+  $('rptSave').addEventListener('click', saveReport);
+  $('rptOpen').addEventListener('click', ()=>{ const u=new URL(location.href); u.searchParams.set('openExternalBrowser','1'); location.href=u.toString(); });
   $('backBtn').addEventListener('click', ()=>{
     if(isWeakMode){ showScreen('weak'); renderWeakScreen(); }
     else { showScreen('setup'); updateSelectionSummary(); }
   });
-  $('reportBtn').addEventListener('click', ()=>{ showScreen('report'); renderReport(); });
+  $('reportBtn').addEventListener('click', openReportImage);
   $('reportBackBtn').addEventListener('click', ()=>{ showScreen('setup'); updateSelectionSummary(); });
 
   $('weakCtaBtn').addEventListener('click', ()=>{ showScreen('weak'); renderWeakScreen(); });
@@ -2398,6 +2662,7 @@ function getSnapshotData(){
       answerMode,
       rangeLabel: selectedRangeInfo ? selectedRangeInfo.label : null,
       isWeakMode,
+      kentei: kentei ? {lv:kentei.lv, stage:kentei.stage} : null,
       weakSessionWordNos: weakSessionWordNos.slice(),
       weakSessionCorrectOnce: Array.from(weakSessionCorrectOnce),
     } : null
@@ -2444,6 +2709,7 @@ function restoreFromSnapshot(data){
     timeLimitMs = TIME_LIMITS[answerMode] || 3000;
     selectedRangeInfo = data.quiz.rangeLabel ? {label:data.quiz.rangeLabel} : selectedRangeInfo;
     isWeakMode = !!data.quiz.isWeakMode;
+    kentei = data.quiz.kentei || null;
     weakSessionWordNos = data.quiz.weakSessionWordNos || [];
     weakSessionCorrectOnce = new Set(data.quiz.weakSessionCorrectOnce || []);
 
