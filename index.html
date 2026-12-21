@@ -9,7 +9,17 @@
 .range-name small{font-weight:700;opacity:.7;margin-left:4px}
 .word-text.long{font-size:clamp(20px,6vw,28px)!important;line-height:1.35;}
 .read-word.long{font-size:22px!important}
-</style><title>わかわか英単語５級テスト</title>
+.gauge-row{gap:8px!important;margin-bottom:5px;}
+.g-chip{flex:0 0 auto;min-width:50px;text-align:center;font-size:12px;font-weight:900;color:#fff;border-radius:999px;padding:3px 8px;background:var(--c);}
+.gauge-row .gauge-track{height:12px!important;}
+.g-pct{flex:0 0 auto;width:36px;text-align:right;font-size:12px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+.g-cnt{flex:0 0 auto;width:48px;text-align:right;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+.gauge-total{margin-top:10px;padding-top:10px;border-top:1px dashed var(--accent-soft,#ffe2b3);}
+.gauge-total-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:900;color:var(--accent-strong);}
+.gauge-total-head b{font-size:22px;}
+.gauge-track-big{height:16px!important;margin-top:6px;}
+.gauge-total-sub{margin:4px 0 0;text-align:right;font-size:11px;color:var(--ink-soft);}
+</style><title>わかる英単語５級テスト</title>
 <meta name="claude:search" content="英単語帳の単語600語（001〜600番：名詞・代名詞・動詞・形容詞・副詞・前置詞・接続詞・疑問詞・熟語）と会話表現40の六択テスト。小学生向けのポップなオレンジの外観。章ボタンで範囲を選び、1・3・5セットはその章から3章分・5章分が選ばれる。10秒・7秒・5秒・フリーで解く。正解すると英語で発音。まちがえると止まって3回音読しよう。全問正解で果物が降る。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -911,7 +921,7 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
 <div class="shell">
   <header class="app-header">
     <span class="eyebrow">単語帳 001〜600 ＋ 会話表現40</span>
-    <h1 class="app-title">わかわか英単語５級テスト</h1>
+    <h1 class="app-title">わかる英単語５級テスト</h1>
   </header>
 
 
@@ -995,17 +1005,19 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
       <button type="button" class="btn btn-primary" id="startBtn">スタート！</button>
     </div>
     <div class="card gauge-card">
-      <p class="gauge-card-title">60語ごとの仕上がり度</p>
-      <div class="gauge-legend">
-        <span><span class="gauge-legend-dot c7"></span>10秒クリア</span>
-        <span><span class="gauge-legend-dot c3"></span>5秒クリア</span>
-      </div>
+      <p class="gauge-card-title">レベルごとのクリア（7秒・2回連続正解でクリア）</p>
       <div class="gauge-list" id="gaugeList"></div>
+      <div class="gauge-total">
+        <div class="gauge-total-head"><span>全体仕上がりゲージ</span><b id="gaugeTotalPct">0%</b></div>
+        <div class="gauge-track gauge-track-big"><div class="gauge-fill gauge-fill-7" id="gaugeTotalFill" style="width:0%"></div></div>
+        <p class="gauge-total-sub" id="gaugeTotalSub">0 / 600語クリア</p>
+      </div>
     </div>
     <div class="card kentei-card" id="kenteiCard">
-      <p class="k-title">🏅 わかわか検定</p>
+      <p class="k-title">🏅 わかる検定</p>
       <p class="k-now" id="kNow"></p>
       <div class="k-badges" id="kBadges"></div>
+      <div id="kChart"></div>
       <p class="k-now" style="margin:10px 0 0;font-size:13px;color:#c2410c">⚠️ 検定は1日2回までです</p>
       <button type="button" class="btn btn-primary" id="kOpenBtn" style="margin-top:10px">🏅 検定を受ける</button>
     </div>
@@ -1124,7 +1136,9 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
   </section>
 </div>
 
-<div class="k-modal" id="kMenu" hidden><div class="k-box"><h3>わかわか検定</h3><div id="kList"></div><button type="button" class="btn btn-secondary" id="kClose" style="width:100%;margin:6px 0 0!important;">とじる</button></div></div>
+<div class="k-modal" id="kMenu" hidden><div class="k-box"><h3>わかる検定</h3><div id="kList"></div><button type="button" class="btn btn-secondary" id="kClose" style="width:100%;margin:6px 0 0!important;">とじる</button></div></div>
+<div class="k-modal" id="kQuit" hidden><div class="k-box" style="text-align:center"><h3>検定をやめますか？</h3><p style="margin:0 0 14px;font-size:14px;color:#5b4636">キャンセル３回でレベルが一つ下がります</p><button type="button" class="btn btn-primary" id="kQuitNo" style="width:100%;margin:0 0 8px!important;">つづける</button><button type="button" class="btn btn-secondary" id="kQuitYes" style="width:100%;margin:0!important;">やめる</button></div></div>
+<div class="k-modal" id="kNote" hidden><div class="k-box" style="text-align:center"><p id="kNoteText" style="white-space:pre-line;margin:6px 0 14px;font-size:15px;line-height:1.6;color:#5b4636"></p><button type="button" class="btn btn-primary" id="kNoteOk" style="width:100%;margin:0!important;">OK</button></div></div>
 <div class="rpt-modal" id="rpt" hidden><div class="rpt-box"><img id="rptImg" alt="報告用の画像"><div class="rpt-btns"><button type="button" class="btn btn-primary" id="rptShare">📲 LINEなどで送る</button><button type="button" class="btn btn-secondary" id="rptSave">💾 画像を保存</button><button type="button" class="btn btn-secondary" id="rptOpen" hidden>外部ブラウザで開く</button><button type="button" class="btn btn-secondary" id="rptClose">とじる</button></div></div></div>
 <div class="read-modal" id="readModal" hidden>
   <div class="read-card">
@@ -1954,18 +1968,16 @@ function saveClearStore(store){
   try{ localStorage.setItem(CLEAR_STORE_KEY, JSON.stringify(store)); }catch(e){}
 }
 function recordClearProgress(word, mode, isCorrect){
-  if(mode!=='timed10' && mode!=='timed5') return;
-  const streakKey = mode==='timed10' ? 's7' : 's3';
-  const clearKey = mode==='timed10' ? 'c7' : 'c3';
+  if(mode!=='timed7') return;
   const store = loadClearStore();
   const key = String(word.no);
-  if(!store[key]) store[key] = {s7:0, c7:false, s3:0, c3:false};
+  if(!store[key]) store[key] = {};
   const rec = store[key];
   if(isCorrect){
-    rec[streakKey] = (rec[streakKey]||0) + 1;
-    if(rec[streakKey] >= CLEAR_STREAK_GOAL) rec[clearKey] = true;
+    rec.z7 = (rec.z7||0) + 1;
+    if(rec.z7 >= CLEAR_STREAK_GOAL) rec.k7 = true;
   } else {
-    rec[streakKey] = 0;
+    rec.z7 = 0;
   }
   saveClearStore(store);
 }
@@ -1973,38 +1985,30 @@ function renderGauges(){
   const area = $('gaugeList');
   if(!area) return;
   const store = loadClearStore();
+  const COLORS = ['#2E9BDA','#34B27B','#E8A317','#F2762E','#E0457B','#8E5CD9'];
   area.innerHTML = '';
-  for(let start=FIRST_NO; start<=TOTAL_WORDS; start+=GAUGE_BLOCK_SIZE){
-    const end = Math.min(start+GAUGE_BLOCK_SIZE-1, TOTAL_WORDS);
-    const blockSize = end-start+1;
-    let c7n = 0, c3n = 0;
+  let total = 0;
+  for(let lv=1; lv<=6; lv++){
+    const start = (lv-1)*100+1, end = lv*100;
+    let n = 0;
     for(let no=start; no<=end; no++){
       const rec = store[String(no)];
-      if(rec){
-        if(rec.c7) c7n++;
-        if(rec.c3) c3n++;
-      }
+      if(rec && rec.k7) n++;
     }
-    const pct7 = Math.round((c7n/blockSize)*100);
-    const pct3 = Math.round((c3n/blockSize)*100);
+    total += n;
+    const pct = Math.round(n/100*100);
     const row = document.createElement('div');
     row.className = 'gauge-row';
     row.innerHTML =
-      `<span class="gauge-range-label">${start}〜${end}</span>`+
-      `<div class="gauge-pair">`+
-        `<div class="gauge-item">`+
-          `<span class="gauge-item-label">10秒</span>`+
-          `<div class="gauge-track"><div class="gauge-fill gauge-fill-7" style="width:${pct7}%"></div></div>`+
-          `<span class="gauge-item-count">${c7n}/${blockSize}</span>`+
-        `</div>`+
-        `<div class="gauge-item">`+
-          `<span class="gauge-item-label">5秒</span>`+
-          `<div class="gauge-track"><div class="gauge-fill gauge-fill-3" style="width:${pct3}%"></div></div>`+
-          `<span class="gauge-item-count">${c3n}/${blockSize}</span>`+
-        `</div>`+
-      `</div>`;
+      `<span class="g-chip" style="--c:${COLORS[lv-1]}">レベル${lv}</span>`+
+      `<div class="gauge-track"><div class="gauge-fill gauge-fill-7" style="width:${pct}%"></div></div>`+
+      `<span class="g-pct">${pct}%</span><span class="g-cnt">${n}/100</span>`;
     area.appendChild(row);
   }
+  const tp = Math.round(total/600*100);
+  $('gaugeTotalPct').textContent = tp + '%';
+  $('gaugeTotalFill').style.width = tp + '%';
+  $('gaugeTotalSub').textContent = total + ' / 600語クリア';
 }
 
 function pickBalancedPosition(){
@@ -2246,7 +2250,8 @@ function showReadModal(word){
   }, 650);
 }
 function hideReadModal(){ clearTimeout(readModalTimer); $('readModal').hidden = true; }
-function leaveQuizToTop(){
+function leaveQuizToTop(force){
+  if(kentei && force!==true){ stopTimer(); $('kQuit').hidden = false; return; }
   stopTimer();
   hideReadModal();
   $('timerWrap').hidden = true;
@@ -2394,6 +2399,45 @@ function renderResult(graduated){
 }
 
 
+/* ---- 時間でならぶ棒グラフ（検定の記録） ---- */
+const TimelineBars=(()=>{
+  const DEF_COLORS=["#60a5fa","#a78bfa","#f472b6","#fb923c","#facc15","#4ade80"];   // 棒の色(レベル1→6)
+  const DEF_BG=["#bfdbfe","#ddd6fe","#fbcfe8","#fed7aa","#fef08a","#bbf7d0"];       // バッジの色
+  function load(key){ try{ const a=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function push(key,rec,max=200){ try{ const a=load(key); a.push(rec); localStorage.setItem(key,JSON.stringify(a.slice(-max))); }catch(e){} }
+  function draw(box,H,o={}){
+    const L=o.levels||["5級","4級","3級","2級","準1級","1級"], n=L.length;
+    const C=o.colors||DEF_COLORS, BG=o.badgeColors||DEF_BG;
+    const h0=o.height||84, st=o.step||10, bw=o.barWidth||7, ox=o.scaleWidth||34, N=H.length;
+    const every=o.dateEvery||5, empty=o.emptyText||"記録がまだありません", nowLabel=o.nowLabel||"▲いま";
+    const top=16;                                  // 上の余白(バッジ用)
+    let ylab="", grid="";
+    for(let l=1;l<=n;l++){ const y=h0-(h0/n)*l+top;                 // 目盛りの横線と左の文字
+      grid+=`<div style="position:absolute;left:0;top:${y}px;width:100%;border-top:1px dashed #cbd5e1;height:0"></div>`;
+      ylab+=`<div style="position:absolute;left:0;top:${y+1}px;font-size:10px;color:#64748b">${L[l-1]}</div>`; }
+    const W=Math.max(N*st+10,280);
+    let inner=`<div style="position:relative;width:${W}px;height:${h0+44}px">${grid}`, mx=0;
+    H.forEach((r0,i)=>{
+      const r=r0.r||0, x=4+i*st, h=Math.max(3,h0/n*r), col=C[(r||1)-1];
+      inner+=`<div style="position:absolute;left:${x}px;top:${h0-h+top}px;width:${bw}px;height:${h}px;background:${col};border-radius:3px 3px 0 0;${r0.c?"":"opacity:.55"}"></div>`;
+      if(i%every===0||i===N-1)                                      // 日付ラベル(5本ごと+最後)
+        inner+=`<div style="position:absolute;left:${x-14}px;top:${h0+20}px;width:${bw+28}px;text-align:center;font-size:9px;color:#075985">${r0.d||""}</div>`;
+      if(r>mx||(i===N-1&&r)){ if(r>mx) mx=r;                        // 新記録の棒と最後の棒にだけバッジ
+        inner+=`<div style="position:absolute;left:${x-14}px;top:${h0-h-6+top}px;width:${bw+28}px;text-align:center"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:15px;padding:0 2px;border-radius:999px;background:${BG[r-1]};border:2px solid #7c5a3c;color:#5b4636;font-weight:bold;font-size:9px;white-space:nowrap;box-sizing:border-box">${o.badgeText?o.badgeText(r):L[r-1]}</span></div>`; }
+    });
+    inner+= N
+      ? `<div style="position:absolute;left:${4+(N-1)*st-14}px;top:${h0+32}px;width:${bw+28}px;text-align:center;font-size:9px;color:#ec4899;font-weight:bold">${nowLabel}</div>`
+      : `<div style="position:absolute;left:0;top:${h0/2+8}px;width:100%;text-align:center;font-size:12px;color:#94a3b8"><span style="background:#fff;padding:0 6px">${empty}</span></div>`;
+    inner+=`</div>`;
+    box.innerHTML=`<div style="display:flex;margin-top:8px"><div style="position:relative;width:${ox}px;height:${h0+44}px;flex:none">${ylab}</div><div class="tb-scroll" style="overflow-x:auto;flex:1">${inner}</div></div>`;
+    const sc=box.querySelector(".tb-scroll"); sc.scrollLeft=99999; requestAnimationFrame(()=>{ sc.scrollLeft=99999; });   // 最新(右端)へ
+  }
+  return {draw,load,push};
+})();
+
+const RH_KEY='meishiRankHist';
+function pushRankHist(){ try{ const I=kInfo(loadK().st), n=new Date(); TimelineBars.push(RH_KEY,{d:(n.getMonth()+1)+'/'+n.getDate(), r:I.cert||I.pend||0, c:I.cert?1:0}); }catch(e){} }
+function drawKChart(){ const b=document.getElementById('kChart'); if(!b) return; TimelineBars.draw(b, TimelineBars.load(RH_KEY), {levels:RANK_NAME.slice(1), colors:RANK_COLOR.slice(1), badgeColors:['#bfe3fb','#c4ebd0','#fbe8a6','#ffd6a3','#f9c7dc','#d9ccff'], scaleWidth:44, badgeText:r=>'Lv'+r, emptyText:'検定を受けると、ここに記録が出ます'}); }
 /* ================= わかわか検定 ================= */
 const K_KEY = 'meishiKentei';
 const RANK_NAME = ['','レベル1','レベル2','レベル3','レベル4','レベル5','レベル6'];
@@ -2405,16 +2449,36 @@ function kInfo(st){ let cert=0; for(let l=1;l<=6;l++) if(st[l]>=2) cert=l; let p
 function kRange(lv){ return [(lv-1)*100+1, lv*100]; }
 function renderKenteiCard(){
   const K = loadK(), I = kInfo(K.st);
-  $('kNow').innerHTML = I.cert ? `あなたは 今 <b>わかわか${RANK_NAME[I.cert]} 合格</b>`
-    : I.pend ? `あなたは 今 <b>わかわか${RANK_NAME[I.pend]} 1次合格</b>`
-    : `あなたは 今 <b>わかわかレベル1の手前</b>`;
+  $('kNow').innerHTML = I.cert ? `あなたは 今 <b>わかる${RANK_NAME[I.cert]} 合格</b>`
+    : I.pend ? `あなたは 今 <b>わかる${RANK_NAME[I.pend]} 1次合格</b>`
+    : `あなたは 今 <b>わかるレベル1の手前</b>`;
   let h = '';
   for(let l=1;l<=6;l++){
     const v = K.st[l]||0;
     h += `<span class="kb-chip ${v>=2?'ok':v===1?'half':''}" style="--c:${RANK_COLOR[l]}">${RANK_NAME[l]}</span>`;
   }
   $('kBadges').innerHTML = h;
+  drawKChart();
 }
+const KMAX = 2, KC_KEY = 'meishiKenteiCount', KP_KEY = 'meishiKenteiProg';
+function todayKey(){ const n=new Date(); return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(); }
+function kUsed(){ try{ const o=JSON.parse(localStorage.getItem(KC_KEY)||'null'); return (o && o.d===todayKey()) ? o.n : 0; }catch(e){ return 0; } }
+function kCountUp(){ try{ localStorage.setItem(KC_KEY, JSON.stringify({d:todayKey(), n:kUsed()+1})); }catch(e){} }
+function applyCancel(){
+  const K = loadK(); K.cancel = (K.cancel||0)+1; let msg = `検定をやめました（キャンセル ${K.cancel}/3）`;
+  if(K.cancel>=3){
+    K.cancel = 0;
+    const I = kInfo(K.st);
+    if(I.cert){ K.st[I.cert]=0; for(let l=I.cert+1;l<=6;l++) if(K.st[l]===1) K.st[l]=0; msg = `キャンセルが3回になったので、${RANK_NAME[I.cert]}から一つ下がりました`; }
+    else if(I.pend){ K.st[I.pend]=0; msg = `キャンセルが3回になったので、${RANK_NAME[I.pend]}の1次合格がなくなりました`; }
+    else msg = 'キャンセルが3回になりました';
+  }
+  try{ localStorage.setItem(K_KEY, JSON.stringify({st:K.st, cancel:K.cancel})); }catch(e){}
+  pushRankHist();
+  try{ localStorage.removeItem(KP_KEY); }catch(e){}
+  return msg;
+}
+function showKNote(msg){ $('kNoteText').textContent = msg; $('kNote').hidden = false; renderKenteiCard(); }
 function openKMenu(){
   const K = loadK(); let h = '';
   for(let lv=1;lv<=6;lv++){
@@ -2423,13 +2487,19 @@ function openKMenu(){
     if(p>=2) stt = '<span class="ks ok">合格 ✓</span>';
     else if(!open) stt = `<span class="ks">🔒 ${RANK_NAME[lv-1]}に合格すると受けられます</span>`;
     else if(p===1){ stt = '<span class="ks p1">1次合格</span>'; btn = `<button type="button" class="kbtn" data-lv="${lv}" data-st="2">2次を受ける（9割・5秒）</button>`; }
-    else btn = `<button type="button" class="kbtn" data-lv="${lv}" data-st="1">1次を受ける（8割・10秒）</button>`;
+    else btn = `<button type="button" class="kbtn" data-lv="${lv}" data-st="1">1次を受ける（8割・時間なし）</button>`;
     h += `<div class="krow ${open?'':'lock'}"><span class="kb-chip ok" style="--c:${RANK_COLOR[lv]}">${RANK_NAME[lv]}</span><span class="kn">${r[0]}〜${r[1]}番</span>${stt}${btn}</div>`;
   }
-  $('kList').innerHTML = h;
+  const used = kUsed(), left = Math.max(0, KMAX-used);
+  let head = left>0 ? `<p style="margin:0 0 8px;font-size:13px;text-align:center;color:#c2410c">きょうの検定 あと${left}回</p>` : `<p style="margin:0 0 8px;font-size:13px;text-align:center;color:#c2410c">きょうは${KMAX}回受けました。また明日！</p>`;
+  if(K.cancel>0) head += `<p style="margin:0 0 8px;font-size:12px;text-align:center;color:#64748b">とちゅうでやめた回数 ${K.cancel}/3（3回でレベルが1つ下がります）</p>`;
+  $('kList').innerHTML = head + (left>0 ? h : h.replace(/<button[^>]*class="kbtn"[^>]*>.*?<\/button>/g,''));
   $('kMenu').hidden = false;
 }
 function startKentei(lv, stage){
+  if(kUsed()>=KMAX){ openKMenu(); return; }
+  kCountUp();
+  try{ localStorage.setItem(KP_KEY,'1'); }catch(e){}
   $('kMenu').hidden = true;
   getAudioCtx();
   const [a,b] = kRange(lv);
@@ -2441,9 +2511,9 @@ function startKentei(lv, stage){
   positionCounts = new Array(NUM_CHOICES).fill(0);
   selectedRangeInfo = {label:`${RANK_NAME[lv]} ${stage}次検定（${a}〜${b}番）`};
   requestedCount = quizQueue.length;
-  answerMode = stage===1 ? 'timed10' : 'timed5';
-  timedMode = true;
-  timeLimitMs = TIME_LIMITS[answerMode];
+  answerMode = stage===1 ? 'normal' : 'timed5';
+  timedMode = stage!==1;
+  timeLimitMs = TIME_LIMITS[answerMode] || 3000;
   showScreen('quiz');
   renderQuestion();
 }
@@ -2451,7 +2521,9 @@ function applyKenteiResult(score){
   const lv = kentei.lv, stage = kentei.stage, need = stage===1 ? 80 : 90, pass = score>=need;
   const K = loadK(), prev = K.st[lv]||0; let up = 0;
   if(pass){ if(stage===1 && prev<1){ K.st[lv]=1; up=1; } else if(stage===2 && prev<2){ K.st[lv]=2; up=2; } }
-  try{ localStorage.setItem(K_KEY, JSON.stringify({st:K.st})); }catch(e){}
+  try{ localStorage.setItem(K_KEY, JSON.stringify({st:K.st, cancel:K.cancel||0})); }catch(e){}
+  pushRankHist();
+  try{ localStorage.removeItem(KP_KEY); }catch(e){}
   const cur = K.st[lv]||0;
   kNextStage = cur>=2 ? 0 : (cur===1 ? 2 : 1);
   const total = correctCount + wrongCount, needN = Math.ceil(total*need/100);
@@ -2460,10 +2532,10 @@ function applyKenteiResult(score){
   let msg = `合格ライン ${need}%（${needN}問以上）`;
   if(pass){
     if(up===1) msg += `<br>🎉 ${RANK_NAME[lv]}の1次検定に合格！ 次は2次（9割・5秒）に挑戦しよう`;
-    else if(up===2) msg += `<br>🎉 わかわか${RANK_NAME[lv]}に合格！` + (lv<6 ? ` 次は${RANK_NAME[lv+1]}に挑戦できます` : ' 全部のレベルに合格しました！');
+    else if(up===2) msg += `<br>🎉 わかる${RANK_NAME[lv]}に合格！` + (lv<6 ? ` 次は${RANK_NAME[lv+1]}に挑戦できます` : ' 全部のレベルに合格しました！');
     else msg += '<br>合格ラインを超えています！';
   } else msg += `<br>あと${Math.max(1, needN-correctCount)}問で合格でした。もう一度がんばろう！`;
-  el.innerHTML = `<div class="kr1">わかわか${RANK_NAME[lv]} ${stage}次検定</div><div class="kr2 ${pass?'pass':'fail'}">${pass?'合格！':'不合格'}</div><div class="kr3">${msg}</div>`;
+  el.innerHTML = `<div class="kr1">わかる${RANK_NAME[lv]} ${stage}次検定</div><div class="kr2 ${pass?'pass':'fail'}">${pass?'合格！':'不合格'}</div><div class="kr3">${msg}</div>`;
   el.hidden = false;
   $('retryBtn').textContent = kNextStage===0 ? '🏅 検定メニューへ' : `🔁 ${kNextStage}次を${(kNextStage===stage && !pass)?'もう一度':''}受ける`;
   return {pass, label};
@@ -2488,7 +2560,7 @@ async function makeReport(){
   const font = s => F.replace('{S}', s);
   x.fillStyle = '#FFF3D6'; x.fillRect(0,0,W,H);
   x.fillStyle = '#FF9500'; x.fillRect(0,0,W,190);
-  x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = font(58); x.fillText('わかわか英単語５級テスト', P, 92);
+  x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = font(58); x.fillText('わかる英単語５級テスト', P, 92);
   const wd = '日月火水木金土'[dt0.getDay()];
   x.font = font(36); x.fillText(`${dt0.getFullYear()}年${dt0.getMonth()+1}月${dt0.getDate()}日（${wd}） きょうの勉強`, P, 150);
   let y = 226;
@@ -2523,7 +2595,7 @@ async function makeReport(){
   }
   y += 14; rrect(x,P,y,W-P*2,170,28,'#FF9500');
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = font(30); x.fillText('あなたは 今', W/2, y+56);
-  x.font = font(52); x.fillText(top ? `わかわか${RANK_NAME[top]} ${I.cert?'合格':'1次合格'}` : 'わかわかレベル1の手前', W/2, y+130);
+  x.font = font(52); x.fillText(top ? `わかる${RANK_NAME[top]} ${I.cert?'合格':'1次合格'}` : 'わかるレベル1の手前', W/2, y+130);
   y += 190;
   { const key = n => cy+'-'+pad2(cm+1)+'-'+pad2(n);
     const info = n => { const o = days[key(n)]; if(!o||!o.n) return null; return {k:!!o.k}; };
@@ -2741,6 +2813,10 @@ function requestPersistentStorage(){
 }
 function start(initialData){
   $('quizTopBtn').addEventListener('click', leaveQuizToTop);
+  $('kQuitNo').addEventListener('click', ()=>{ $('kQuit').hidden = true; if(timedMode && !answered) startTimer(); });
+  $('kQuitYes').addEventListener('click', ()=>{ $('kQuit').hidden = true; const m = applyCancel(); kentei = null; leaveQuizToTop(true); showKNote(m); });
+  $('kNoteOk').addEventListener('click', ()=>{ $('kNote').hidden = true; });
+  try{ if(localStorage.getItem(KP_KEY)){ showKNote('とちゅうでやめた検定があったので、キャンセルに数えました。\n'+applyCancel()); } }catch(e){}
   $('readDoneBtn').addEventListener('click', ()=>{ hideReadModal(); nextQuestion(); });
   const wt = $('wordText');
   if(wt){ wt.addEventListener('click',()=>{ const w = quizQueue[currentIndex]; if(w) speakWord(w.w); }); }
