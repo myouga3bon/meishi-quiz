@@ -994,12 +994,6 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
 
       <button type="button" class="btn btn-primary" id="startBtn">スタート！</button>
     </div>
-    <div class="card kentei-card" id="kenteiCard">
-      <p class="k-title">🏅 わかわか検定</p>
-      <p class="k-now" id="kNow"></p>
-      <div class="k-badges" id="kBadges"></div>
-      <button type="button" class="btn btn-primary" id="kOpenBtn">🏅 検定を受ける</button>
-    </div>
     <div class="card gauge-card">
       <p class="gauge-card-title">60語ごとの仕上がり度</p>
       <div class="gauge-legend">
@@ -1007,6 +1001,13 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
         <span><span class="gauge-legend-dot c3"></span>5秒クリア</span>
       </div>
       <div class="gauge-list" id="gaugeList"></div>
+    </div>
+    <div class="card kentei-card" id="kenteiCard">
+      <p class="k-title">🏅 わかわか検定</p>
+      <p class="k-now" id="kNow"></p>
+      <div class="k-badges" id="kBadges"></div>
+      <p class="k-now" style="margin:10px 0 0;font-size:13px;color:#c2410c">⚠️ 検定は1日2回までです</p>
+      <button type="button" class="btn btn-primary" id="kOpenBtn" style="margin-top:10px">🏅 検定を受ける</button>
     </div>
   </section>
 
@@ -2395,7 +2396,7 @@ function renderResult(graduated){
 
 /* ================= わかわか検定 ================= */
 const K_KEY = 'meishiKentei';
-const RANK_NAME = ['','5級','4級','3級','2級','準1級','1級'];
+const RANK_NAME = ['','レベル1','レベル2','レベル3','レベル4','レベル5','レベル6'];
 const RANK_COLOR = ['','#38A8F0','#3FB868','#F2B600','#FF8A00','#EE5C93','#7C4DFF'];
 let kentei = null;
 let kNextStage = 1;
@@ -2406,7 +2407,7 @@ function renderKenteiCard(){
   const K = loadK(), I = kInfo(K.st);
   $('kNow').innerHTML = I.cert ? `あなたは 今 <b>わかわか${RANK_NAME[I.cert]} 合格</b>`
     : I.pend ? `あなたは 今 <b>わかわか${RANK_NAME[I.pend]} 1次合格</b>`
-    : `あなたは 今 <b>わかわか5級の手前</b>`;
+    : `あなたは 今 <b>わかわかレベル1の手前</b>`;
   let h = '';
   for(let l=1;l<=6;l++){
     const v = K.st[l]||0;
@@ -2459,7 +2460,7 @@ function applyKenteiResult(score){
   let msg = `合格ライン ${need}%（${needN}問以上）`;
   if(pass){
     if(up===1) msg += `<br>🎉 ${RANK_NAME[lv]}の1次検定に合格！ 次は2次（9割・5秒）に挑戦しよう`;
-    else if(up===2) msg += `<br>🎉 わかわか${RANK_NAME[lv]}に合格！` + (lv<6 ? ` 次は${RANK_NAME[lv+1]}に挑戦できます` : ' 全部の級に合格しました！');
+    else if(up===2) msg += `<br>🎉 わかわか${RANK_NAME[lv]}に合格！` + (lv<6 ? ` 次は${RANK_NAME[lv+1]}に挑戦できます` : ' 全部のレベルに合格しました！');
     else msg += '<br>合格ラインを超えています！';
   } else msg += `<br>あと${Math.max(1, needN-correctCount)}問で合格でした。もう一度がんばろう！`;
   el.innerHTML = `<div class="kr1">わかわか${RANK_NAME[lv]} ${stage}次検定</div><div class="kr2 ${pass?'pass':'fail'}">${pass?'合格！':'不合格'}</div><div class="kr3">${msg}</div>`;
@@ -2522,7 +2523,7 @@ async function makeReport(){
   }
   y += 14; rrect(x,P,y,W-P*2,170,28,'#FF9500');
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = font(30); x.fillText('あなたは 今', W/2, y+56);
-  x.font = font(52); x.fillText(top ? `わかわか${RANK_NAME[top]} ${I.cert?'合格':'1次合格'}` : 'わかわか5級の手前', W/2, y+130);
+  x.font = font(52); x.fillText(top ? `わかわか${RANK_NAME[top]} ${I.cert?'合格':'1次合格'}` : 'わかわかレベル1の手前', W/2, y+130);
   y += 190;
   { const key = n => cy+'-'+pad2(cm+1)+'-'+pad2(n);
     const info = n => { const o = days[key(n)]; if(!o||!o.n) return null; return {k:!!o.k}; };
