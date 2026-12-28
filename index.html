@@ -37,7 +37,7 @@
 <meta name="claude:search" content="英単語帳の単語600語（001〜600番：名詞・代名詞・動詞・形容詞・副詞・前置詞・接続詞・疑問詞・熟語）と会話表現40の六択テスト。小学生向けのポップなオレンジの外観。章ボタンで範囲を選び、1・3・5セットはその章から3章分・5章分が選ばれる。10秒・7秒・5秒・フリーで解く。正解すると英語で発音。まちがえると止まって3回音読しよう。全問正解で果物が降る。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Klee+One:wght@400;600&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Klee+One:wght@400;600&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800;900&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 </head><body>
 <style>
   :root{
@@ -898,6 +898,17 @@ select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!i
 .read-line .rw{font-size:26px;font-weight:900;color:var(--accent-strong);line-height:1.2;overflow-wrap:anywhere;}
 .read-line .rw.long{font-size:15px;}
 .read-line .rm{font-size:15px;font-weight:800;color:var(--ink);}
+.read-line{position:relative;-webkit-tap-highlight-color:transparent;user-select:none;}
+.read-line::before{content:attr(data-n);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--accent-strong);font-size:13px;font-weight:900;flex:none;align-self:center;}
+.read-line.next{animation:rl-pulse 1s ease-in-out infinite;}
+@keyframes rl-pulse{50%{box-shadow:0 0 0 4px rgba(255,150,0,.45);}}
+.read-line.locked{opacity:.55;}
+.read-line.done{background:#bfe8c4;}
+.read-line.done::before{content:'✓';background:#2e9a4a;color:#fff;}
+.read-line.done .rw{color:#1f7a37;}
+#readDoneBtn[hidden]{display:none!important;}
+.read-line.playing{background:#ffd9a0;box-shadow:0 0 0 3px var(--accent-strong) inset;}
+.read-credit{margin:8px 0 0;font-size:10px;color:#a08c7a;}
 .read-card .btn{width:100%;margin-top:10px!important;font-size:18px!important;}
 .kentei-card{padding:14px 16px;}
 .k-title{margin:0 0 6px;font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:18px;color:var(--accent-strong);}
@@ -941,6 +952,7 @@ html[class] .field-block+.field-block{margin-top:6px!important;}
 html[class] .report-link-row{gap:6px!important;margin-bottom:6px!important;}
 html[class] .btn-weak,html[class] .btn-report{box-shadow:none!important;border-width:2px!important;padding:5px 8px!important;font-size:13px!important;}
 html[class] .pill-group{gap:4px!important;}
+.pill-note{flex:1 1 90px;font-size:10px;font-weight:800;color:#d2691e;line-height:1.3;padding-left:2px;}
 html[class] .pill-group label{padding:4px 9px!important;font-size:12px!important;box-shadow:none!important;}
 html[class] .range-chips{gap:2px!important;margin-top:4px!important;grid-template-columns:repeat(auto-fill,minmax(26px,1fr))!important;}
 html[class] .range-chips button{height:22px!important;font-size:11px!important;border-radius:7px!important;box-shadow:none!important;}
@@ -966,6 +978,8 @@ html[class] .progress-track,html[class] .timer-track{height:7px!important;}
 html[class] .timer-num{font-size:16px!important;}
 html[class] .quiz-topline{margin-bottom:3px!important;}
 html[class] .shell{padding-top:10px!important;padding-bottom:20px!important;}
+/* ===== フォント：BIZ UDPGothic ===== */
+html[class] body,html[class] button,html[class] input,html[class] select,html[class] h1.app-title,html[class] h2,html[class] p,html[class] span,html[class] label,html[class] div,html[class] .word-text,html[class] .choice-btn{font-family:'BIZ UDPGothic','M PLUS Rounded 1c','Noto Sans JP',sans-serif!important}
 </style>
 
 <div class="shell">
@@ -1041,14 +1055,15 @@ html[class] .shell{padding-top:10px!important;padding-bottom:20px!important;}
       <div class="field-block">
         <fieldset>
           <div class="pill-group" id="modeGroup">
-            <input type="radio" name="mode" id="modeTimed10" value="timed10" checked>
-            <label for="modeTimed10">10秒</label>
-            <input type="radio" name="mode" id="modeTimed7" value="timed7">
+            <input type="radio" name="mode" id="modeTimed7" value="timed7" checked>
             <label for="modeTimed7">7秒</label>
+            <input type="radio" name="mode" id="modeTimed10" value="timed10">
+            <label for="modeTimed10">10秒</label>
             <input type="radio" name="mode" id="modeTimed5" value="timed5">
             <label for="modeTimed5">5秒</label>
             <input type="radio" name="mode" id="modeNormal" value="normal">
             <label for="modeNormal">フリー</label>
+            <span class="pill-note">７秒がたいへんなら１０秒やフリーでチャレンジ</span>
           </div>
         </fieldset>
       </div>
@@ -1159,14 +1174,15 @@ html[class] .shell{padding-top:10px!important;padding-bottom:20px!important;}
       <div class="field-block">
         <fieldset>
           <div class="pill-group" id="weakModeGroup">
-            <input type="radio" name="weakMode" id="weakModeTimed10" value="timed10" checked>
-            <label for="weakModeTimed10">10秒</label>
-            <input type="radio" name="weakMode" id="weakModeTimed7" value="timed7">
+            <input type="radio" name="weakMode" id="weakModeTimed7" value="timed7" checked>
             <label for="weakModeTimed7">7秒</label>
+            <input type="radio" name="weakMode" id="weakModeTimed10" value="timed10">
+            <label for="weakModeTimed10">10秒</label>
             <input type="radio" name="weakMode" id="weakModeTimed5" value="timed5">
             <label for="weakModeTimed5">5秒</label>
             <input type="radio" name="weakMode" id="weakModeNormal" value="normal">
             <label for="weakModeNormal">フリー</label>
+            <span class="pill-note">７秒がたいへんなら１０秒やフリーでチャレンジ</span>
           </div>
         </fieldset>
       </div>
@@ -1193,9 +1209,10 @@ html[class] .shell{padding-top:10px!important;padding-bottom:20px!important;}
 <div class="rpt-modal" id="rpt" hidden><div class="rpt-box"><img id="rptImg" alt="報告用の画像"><div class="rpt-btns"><button type="button" class="btn btn-primary" id="rptShare">📲 LINEなどで送る</button><button type="button" class="btn btn-secondary" id="rptSave">💾 画像を保存</button><button type="button" class="btn btn-secondary" id="rptOpen" hidden>外部ブラウザで開く</button><button type="button" class="btn btn-secondary" id="rptClose">とじる</button></div></div></div>
 <div class="read-modal" id="readModal" hidden>
   <div class="read-card">
-    <p class="read-title">まちがえたら<br>３回音読！</p>
+    <p class="read-title">まちがえたら<br>３回いっしょに音読！！</p>
     <div class="read-lines" id="readLines"></div>
-    <button type="button" class="btn btn-primary" id="readDoneBtn">やったらタッチ！</button>
+    <button type="button" class="btn btn-primary" id="readDoneBtn" hidden>やったらタッチ！</button>
+    <p class="read-credit">音声：VOICEVOX:春日部つむぎ</p>
   </div>
 </div>
 <script>
@@ -1719,6 +1736,65 @@ function speakWord(text){
     if(v) u.voice = v;
     window.speechSynthesis.speak(u);
   }catch(e){}
+}
+
+const AUDIO_MAP = {"1":[0,0],"2":[1,1],"3":[2,2],"4":[3,3],"5":[4,4],"6":[5,5],"7":[6,6],"8":[7,7],"9":[8,8],"10":[9,9],"11":[10,10],"12":[11,11],"13":[12,12],"14":[13,13],"15":[14,14],"16":[15,15],"17":[16,16],"18":[17,17],"19":[18,18],"20":[19,19],"21":[20,20],"22":[21,21],"23":[22,22],"24":[23,23],"25":[24,24],"26":[25,25],"27":[26,26],"28":[27,27],"29":[28,28],"30":[29,29],"31":[30,30],"32":[31,31],"33":[32,32],"34":[33,33],"35":[34,34],"36":[35,35],"37":[36,36],"38":[37,37],"39":[38,38],"40":[39,39],"41":[40,40],"42":[41,41],"43":[42,42],"44":[43,43],"45":[44,44],"46":[45,45],"47":[46,46],"48":[47,47],"49":[48,48],"50":[49,49],"51":[50,50],"52":[51,51],"53":[52,52],"54":[53,53],"55":[54,54],"56":[55,55],"57":[56,56],"58":[57,57],"59":[58,58],"60":[59,59],"61":[60,60],"62":[61,60],"63":[62,61],"64":[63,62],"65":[64,63],"66":[65,64],"67":[66,65],"68":[67,66],"69":[68,67],"70":[69,68],"71":[70,69],"72":[71,70],"73":[72,71],"74":[73,72],"75":[74,73],"76":[75,74],"77":[76,75],"78":[77,76],"79":[78,77],"80":[79,78],"81":[80,79],"82":[81,80],"83":[82,81],"84":[83,82],"85":[84,83],"86":[85,84],"87":[86,85],"88":[87,86],"89":[88,87],"90":[89,88],"91":[90,89],"92":[91,90],"93":[92,91],"94":[93,92],"95":[94,93],"96":[95,94],"97":[96,95],"98":[97,96],"99":[98,97],"100":[99,98],"101":[100,99],"102":[101,100],"103":[102,101],"104":[103,102],"105":[104,103],"106":[105,104],"107":[106,105],"108":[107,106],"109":[108,107],"110":[109,108],"111":[110,109],"112":[111,110],"113":[112,111],"114":[113,112],"115":[114,113],"116":[115,114],"117":[116,115],"118":[117,116],"119":[118,117],"120":[119,118],"121":[120,119],"122":[121,120],"123":[122,121],"124":[123,122],"125":[124,123],"126":[125,124],"127":[126,125],"128":[127,126],"129":[128,127],"130":[129,128],"131":[130,129],"132":[131,130],"133":[132,131],"134":[133,132],"135":[134,133],"136":[135,134],"137":[136,135],"138":[137,136],"139":[138,137],"140":[139,138],"141":[140,139],"142":[141,140],"143":[142,141],"144":[143,142],"145":[144,143],"146":[145,144],"147":[146,145],"148":[147,146],"149":[148,147],"150":[149,148],"151":[150,149],"152":[151,150],"153":[152,151],"154":[153,152],"155":[154,153],"156":[155,154],"157":[156,155],"158":[157,156],"159":[158,157],"160":[159,158],"161":[160,159],"162":[161,160],"163":[162,161],"164":[163,162],"165":[164,163],"166":[165,164],"167":[166,165],"168":[167,166],"169":[168,167],"170":[169,168],"171":[170,169],"172":[171,170],"173":[172,171],"174":[173,172],"175":[174,173],"176":[175,174],"177":[176,175],"178":[177,176],"179":[178,177],"180":[179,178],"181":[180,179],"182":[181,180],"183":[182,181],"184":[183,182],"185":[184,183],"186":[185,184],"187":[186,185],"188":[187,186],"189":[188,187],"190":[189,188],"191":[190,189],"192":[191,190],"193":[192,191],"194":[193,192],"195":[194,193],"196":[195,194],"197":[196,195],"198":[197,196],"199":[198,197],"200":[199,198],"201":[200,199],"202":[201,200],"203":[202,201],"204":[203,202],"205":[204,203],"206":[205,204],"207":[206,205],"208":[207,206],"209":[208,207],"210":[209,208],"211":[210,209],"212":[211,210],"213":[212,211],"214":[213,212],"215":[214,213],"216":[215,214],"217":[216,215],"218":[217,216],"219":[218,217],"220":[219,218],"221":[220,219],"222":[221,220],"223":[222,221],"224":[223,222],"225":[224,223],"226":[225,224],"227":[226,225],"228":[227,226],"229":[228,227],"230":[229,228],"231":[230,229],"232":[231,230],"233":[232,231],"234":[233,232],"235":[234,233],"236":[235,234],"237":[236,235],"238":[237,236],"239":[238,237],"240":[239,238],"241":[240,239],"242":[241,240],"243":[242,241],"244":[243,242],"245":[244,243],"246":[245,244],"247":[246,245],"248":[247,246],"249":[248,247],"250":[249,248],"251":[250,249],"252":[251,250],"253":[252,251],"254":[253,252],"255":[254,253],"256":[255,254],"257":[256,255],"258":[257,256],"259":[258,257],"260":[259,258],"261":[260,259],"262":[261,260],"263":[262,261],"264":[263,262],"265":[264,263],"266":[265,264],"267":[266,265],"268":[267,266],"269":[268,267],"270":[269,268],"271":[270,269],"272":[271,270],"273":[272,271],"274":[273,272],"275":[274,273],"276":[275,274],"277":[276,275],"278":[277,276],"279":[278,277],"280":[279,278],"281":[280,279],"282":[281,280],"283":[282,281],"284":[283,282],"285":[284,283],"286":[285,284],"287":[286,285],"288":[287,286],"289":[288,287],"290":[289,288],"291":[290,289],"292":[291,290],"293":[292,291],"294":[293,292],"295":[294,293],"296":[295,294],"297":[296,295],"298":[297,296],"299":[298,297],"300":[299,298],"301":[300,299],"302":[301,300],"303":[302,301],"304":[303,302],"305":[304,303],"306":[305,304],"307":[306,305],"308":[307,306],"309":[308,307],"310":[309,308],"311":[310,309],"312":[311,310],"313":[312,311],"314":[313,312],"315":[314,313],"316":[315,314],"317":[316,315],"318":[317,316],"319":[318,317],"320":[319,318],"321":[320,319],"322":[321,320],"323":[322,321],"324":[323,322],"325":[324,323],"326":[325,324],"327":[326,325],"328":[327,326],"329":[328,327],"330":[329,328],"331":[330,329],"332":[331,330],"333":[332,331],"334":[333,332],"335":[334,333],"336":[335,334],"337":[336,335],"338":[337,336],"339":[338,337],"340":[339,338],"341":[340,339],"342":[341,340],"343":[342,341],"344":[343,342],"345":[344,343],"346":[345,344],"347":[346,345],"348":[347,346],"349":[348,347],"350":[349,348],"351":[350,349],"352":[351,350],"353":[352,351],"354":[353,352],"355":[354,353],"356":[355,354],"357":[356,355],"358":[357,356],"359":[358,357],"360":[359,358],"361":[360,359],"362":[361,360],"363":[362,361],"364":[363,362],"365":[364,363],"366":[365,364],"367":[366,365],"368":[367,366],"369":[368,367],"370":[369,368],"371":[370,369],"372":[371,370],"373":[372,371],"374":[371,372],"375":[373,373],"376":[374,374],"377":[375,375],"378":[376,376],"379":[375,377],"380":[377,378],"381":[378,379],"382":[378,380],"383":[379,381],"384":[380,382],"385":[381,383],"386":[380,384],"387":[382,385],"388":[383,386],"389":[384,387],"390":[385,388],"391":[386,389],"392":[387,390],"393":[388,391],"394":[389,392],"395":[325,393],"396":[390,394],"397":[391,395],"398":[392,396],"399":[393,397],"400":[394,398],"401":[395,399],"402":[396,400],"403":[397,401],"404":[398,401],"405":[399,401],"406":[400,402],"407":[401,403],"408":[402,404],"409":[403,405],"410":[404,406],"411":[405,407],"412":[406,408],"413":[407,409],"414":[408,410],"415":[409,411],"416":[410,412],"417":[411,413],"418":[412,414],"419":[413,415],"420":[414,416],"421":[415,417],"422":[416,418],"423":[417,419],"424":[418,420],"425":[419,421],"426":[420,422],"427":[421,423],"428":[422,424],"429":[423,425],"430":[424,426],"431":[425,427],"432":[426,428],"433":[427,429],"434":[428,430],"435":[429,431],"436":[430,432],"437":[431,433],"438":[432,434],"439":[433,435],"440":[434,436],"441":[435,437],"442":[436,438],"443":[437,439],"444":[438,440],"445":[439,441],"446":[440,442],"447":[441,443],"448":[442,444],"449":[443,445],"450":[444,446],"451":[445,447],"452":[446,448],"453":[447,449],"454":[448,450],"455":[449,451],"456":[450,452],"457":[451,453],"458":[452,454],"459":[453,455],"460":[454,456],"461":[455,457],"462":[456,458],"463":[457,459],"464":[458,460],"465":[459,461],"466":[460,462],"467":[461,463],"468":[462,464],"469":[463,465],"470":[464,466],"471":[465,467],"472":[466,468],"473":[467,469],"474":[468,470],"475":[469,471],"476":[470,472],"477":[471,473],"478":[472,474],"479":[473,475],"480":[474,476],"481":[475,477],"482":[476,478],"483":[477,479],"484":[478,480],"485":[479,481],"486":[480,482],"487":[481,483],"488":[482,484],"489":[483,485],"490":[484,486],"491":[485,487],"492":[486,487],"493":[487,488],"494":[488,489],"495":[489,490],"496":[490,491],"497":[491,492],"498":[492,493],"499":[493,494],"500":[494,495],"501":[495,496],"502":[496,497],"503":[497,498],"504":[498,499],"505":[499,500],"506":[500,501],"507":[501,502],"508":[502,503],"509":[503,504],"510":[504,505],"511":[505,506],"512":[506,507],"513":[507,508],"514":[508,509],"515":[509,510],"516":[510,511],"517":[511,512],"518":[512,513],"519":[513,514],"520":[514,515],"521":[515,516],"522":[516,517],"523":[517,518],"524":[518,519],"525":[519,520],"526":[520,521],"527":[521,522],"528":[522,523],"529":[523,524],"530":[524,525],"531":[525,526],"532":[526,527],"533":[527,528],"534":[528,529],"535":[529,530],"536":[530,531],"537":[531,532],"538":[532,533],"539":[533,534],"540":[534,535],"541":[535,536],"542":[536,537],"543":[537,538],"544":[538,539],"545":[539,540],"546":[540,541],"547":[541,542],"548":[542,543],"549":[543,544],"550":[544,545],"551":[545,546],"552":[546,547],"553":[547,548],"554":[548,549],"555":[549,550],"556":[550,551],"557":[551,552],"558":[552,553],"559":[553,554],"560":[554,555],"561":[555,556],"562":[556,557],"563":[557,558],"564":[558,559],"565":[559,560],"566":[560,561],"567":[561,562],"568":[562,563],"569":[563,564],"570":[564,565],"571":[565,566],"572":[566,567],"573":[567,568],"574":[568,569],"575":[569,570],"576":[570,571],"577":[571,572],"578":[572,573],"579":[573,574],"580":[574,575],"581":[575,576],"582":[576,577],"583":[577,578],"584":[578,579],"585":[579,580],"586":[580,581],"587":[581,582],"588":[582,458],"589":[583,583],"590":[584,584],"591":[585,585],"592":[586,586],"593":[587,587],"594":[588,588],"595":[589,589],"596":[590,590],"597":[591,591],"598":[592,592],"599":[593,593],"600":[594,594],"1011":[595,595],"1012":[596,596],"1021":[597,597],"1022":[598,598],"1031":[599,599],"1032":[600,600],"1041":[601,601],"1042":[602,602],"1051":[603,603],"1052":[604,604],"1061":[605,605],"1062":[606,606],"1071":[607,607],"1072":[608,608],"1081":[609,609],"1082":[610,610],"1091":[611,611],"1092":[612,612],"1101":[613,613],"1102":[614,614],"1111":[615,615],"1112":[616,616],"1121":[617,617],"1122":[618,618],"1131":[619,619],"1132":[620,620],"1141":[621,621],"1142":[622,622],"1151":[623,623],"1152":[624,624],"1161":[625,625],"1162":[626,618],"1171":[627,626],"1172":[628,627],"1181":[629,628],"1182":[630,629],"1191":[631,630],"1192":[632,631],"1201":[633,632],"1202":[634,633],"1211":[635,634],"1212":[636,635],"1221":[637,636],"1222":[638,637],"1231":[639,638],"1232":[640,639],"1241":[641,640],"1242":[642,641],"1251":[643,642],"1252":[644,643],"1261":[645,644],"1262":[646,645],"1271":[647,646],"1272":[648,647],"1281":[649,648],"1282":[650,649],"1291":[651,650],"1292":[652,651],"1301":[653,652],"1302":[654,653],"1311":[655,654],"1312":[656,655],"1321":[657,656],"1322":[658,657],"1331":[659,658],"1332":[660,659],"1341":[661,660],"1342":[662,661],"1351":[663,662],"1352":[664,663],"1361":[665,664],"1362":[666,665],"1371":[667,666],"1372":[668,667],"1381":[669,668],"1382":[670,669],"1391":[671,670],"1392":[672,671],"1401":[673,672],"1402":[674,673]};
+const AUD = {times:null, loading:null, ctx:null, bufs:{}, order:[], src:null, token:0};
+function audCtx(){
+  if(!AUD.ctx){ const C = window.AudioContext||window.webkitAudioContext; if(!C) return null; AUD.ctx = new C(); }
+  if(AUD.ctx.state==='suspended') AUD.ctx.resume();
+  return AUD.ctx;
+}
+function audTimes(){
+  if(AUD.times) return Promise.resolve(AUD.times);
+  if(!AUD.loading) AUD.loading = fetch('audio/times.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>(AUD.times=j)).catch(()=>{ AUD.loading=null; return null; });
+  return AUD.loading;
+}
+function audBuf(kind, chunk){
+  const k = kind+chunk;
+  if(AUD.bufs[k]) return AUD.bufs[k];
+  const ctx = audCtx(); if(!ctx) return Promise.reject(new Error('no ctx'));
+  const p = fetch('audio/'+k.replace(/(\D+)(\d+)/,'$1_$2')+'.mp3')
+    .then(r=>{ if(!r.ok) throw new Error('http'); return r.arrayBuffer(); })
+    .then(ab=>new Promise((res,rej)=>{ ctx.decodeAudioData(ab, res, rej); }));
+  p.catch(()=>{ delete AUD.bufs[k]; });
+  AUD.bufs[k] = p; AUD.order.push(k);
+  while(AUD.order.length>3){ const old = AUD.order.shift(); delete AUD.bufs[old]; }
+  return p;
+}
+function audStop(){
+  AUD.token++;
+  try{ if(AUD.src){ AUD.src.onended=null; AUD.src.stop(); } }catch(e){}
+  AUD.src = null;
+  try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
+}
+function audSeg(kind, id, tk){
+  const ctx = audCtx();
+  return Promise.all([audTimes(), audBuf(kind, Math.floor(id/100))]).then(([T, buf])=>new Promise((resolve, reject)=>{
+    if(tk!==AUD.token) return resolve();
+    if(!T || !T[kind] || !T[kind][id]) return reject(new Error('no audio'));
+    const seg = T[kind][id];
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+    src.onended = ()=>{ if(AUD.src===src) AUD.src = null; resolve(); };
+    AUD.src = src;
+    src.start(0, seg[0], Math.max(0.05, seg[1]-seg[0]));
+  }));
+}
+function playEnglish(word){
+  audStop(); const tk = AUD.token, m = AUDIO_MAP[word.no];
+  if(!m){ speakWord(word.w); return Promise.resolve(); }
+  return audSeg('en', m[0], tk).catch(()=>{ if(tk===AUD.token) speakWord(word.w); });
+}
+function playBoth(word, lineEl){
+  audStop(); const tk = AUD.token, m = AUDIO_MAP[word.no];
+  document.querySelectorAll('.read-line.playing').forEach(x=>x.classList.remove('playing'));
+  if(lineEl) lineEl.classList.add('playing');
+  const done = ()=>{ if(lineEl) lineEl.classList.remove('playing'); };
+  if(!m){ speakWord(word.w); done(); return; }
+  audSeg('en', m[0], tk)
+    .then(()=>{ if(tk!==AUD.token) return; return new Promise(r=>setTimeout(r,250)).then(()=>tk===AUD.token ? audSeg('ja', m[1], tk) : 0); })
+    .catch(()=>{ if(tk===AUD.token) speakWord(word.w); })
+    .then(done);
 }
 function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){
@@ -2255,7 +2331,7 @@ function finalizeAnswer(word, isCorrect, timedOut){
     if(isWeakMode) weakSessionCorrectOnce.add(word.no);
     playCorrectSound();
     comboStreak++;
-    speakWord(word.w);
+    playEnglish(word);
     popFeedback(true);
     burstFromCorrect();
     updateStatsDisplay();
@@ -2284,6 +2360,12 @@ function finalizeAnswer(word, isCorrect, timedOut){
 
 
 let readModalTimer = null;
+function readStep(){
+  const ls=[...document.querySelectorAll('#readLines .read-line')];
+  const nx=ls.findIndex(l=>!l.classList.contains('done'));
+  ls.forEach((l,i)=>{ l.classList.toggle('next', i===nx); l.classList.toggle('locked', nx>=0 && i>nx); });
+  $('readDoneBtn').hidden = nx>=0;
+}
 function showReadModal(word){
   clearTimeout(readModalTimer);
   readModalTimer = setTimeout(()=>{
@@ -2294,13 +2376,19 @@ function showReadModal(word){
       const d=document.createElement('div'); d.className='read-line';
       const a=document.createElement('span'); a.className='rw'+(word.w.length>14?' long':''); a.textContent=word.w;
       const b=document.createElement('span'); b.className='rm'; b.textContent=mean;
-      d.append(a,b); d.addEventListener('click',()=>speakWord(word.w)); box.appendChild(d);
+      d.dataset.n=String(i+1); d.append(a,b);
+      d.addEventListener('click',()=>{
+        if(d.classList.contains('locked')) return;
+        playBoth(word,d);
+        if(!d.classList.contains('done')){ d.classList.add('done'); readStep(); }
+      });
+      box.appendChild(d);
     }
+    readStep();
     $('readModal').hidden = false;
-    speakWord(word.w);
   }, 650);
 }
-function hideReadModal(){ clearTimeout(readModalTimer); $('readModal').hidden = true; }
+function hideReadModal(){ clearTimeout(readModalTimer); $('readModal').hidden = true; audStop(); }
 function leaveQuizToTop(force){
   if(kentei && force!==true){ stopTimer(); $('kQuit').hidden = false; return; }
   stopTimer();
@@ -2773,7 +2861,7 @@ function getSnapshotData(){
       customStart: $('customStart').value,
       customEnd: $('customEnd').value,
       count: document.querySelector('input[name="count"]:checked') ? document.querySelector('input[name="count"]:checked').value : '20',
-      mode: document.querySelector('input[name="mode"]:checked') ? document.querySelector('input[name="mode"]:checked').value : 'timed10',
+      mode: document.querySelector('input[name="mode"]:checked') ? document.querySelector('input[name="mode"]:checked').value : 'timed7',
     },
     quiz: (currentScreen==='quiz' || currentScreen==='result') ? {
       queueNos: quizQueue.map(w=>w.no),
@@ -2870,7 +2958,7 @@ function start(initialData){
   try{ if(localStorage.getItem(KP_KEY)){ showKNote('とちゅうでやめた検定があったので、キャンセルに数えました。\n'+applyCancel()); } }catch(e){}
   $('readDoneBtn').addEventListener('click', ()=>{ hideReadModal(); nextQuestion(); });
   const wt = $('wordText');
-  if(wt){ wt.addEventListener('click',()=>{ const w = quizQueue[currentIndex]; if(w) speakWord(w.w); }); }
+  if(wt){ wt.addEventListener('click',()=>{ const w = quizQueue[currentIndex]; if(w) playEnglish(w); }); }
   requestPersistentStorage();
   populateRangeSelect(document.querySelector('input[name="chunk"]:checked').value);
   wireEvents();
